@@ -1,0 +1,47 @@
+feature_set,feature
+all_features,mean radius
+all_features,mean texture
+all_features,mean perimeter
+all_features,mean area
+all_features,mean smoothness
+all_features,mean compactness
+all_features,mean concavity
+all_features,mean concave points
+all_features,mean symmetry
+all_features,mean fractal dimension
+all_features,radius error
+all_features,texture error
+all_features,perimeter error
+all_features,area error
+all_features,smoothness error
+all_features,compactness error
+all_features,concavity error
+all_features,concave points error
+all_features,symmetry error
+all_features,fractal dimension error
+all_features,worst radius
+all_features,worst texture
+all_features,worst perimeter
+all_features,worst area
+all_features,worst smoothness
+all_features,worst compactness
+all_features,worst concavity
+all_features,worst concave points
+all_features,worst symmetry
+all_features,worst fractal dimension
+forward,mean smoothness
+forward,radius error
+forward,texture error
+forward,area error
+forward,worst radius
+forward,worst texture
+forward,worst perimeter
+forward,worst smoothness
+backward,concave points error
+backward,symmetry error
+backward,worst radius
+backward,worst texture
+backward,worst perimeter
+backward,worst area
+backward,worst smoothness
+backward,worst concavity
