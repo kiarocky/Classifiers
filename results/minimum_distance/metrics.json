@@ -1,0 +1,100 @@
+{
+  "classifier": "Minimum Distance Classifier (nearest class centroid, Euclidean)",
+  "scaling": "MinMaxScaler fitted separately within each training split",
+  "centroid_rule": "Choose the class with the smallest Euclidean distance to its training centroid",
+  "dataset_info": {
+    "Iris": {
+      "n_samples": 150,
+      "n_features": 4,
+      "n_classes": 3,
+      "class_names": [
+        "setosa",
+        "versicolor",
+        "virginica"
+      ]
+    },
+    "Digits": {
+      "n_samples": 1797,
+      "n_features": 64,
+      "n_classes": 10,
+      "class_names": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    "Wine": {
+      "n_samples": 178,
+      "n_features": 13,
+      "n_classes": 3,
+      "class_names": [
+        "class_0",
+        "class_1",
+        "class_2"
+      ]
+    },
+    "Breast cancer": {
+      "n_samples": 569,
+      "n_features": 30,
+      "n_classes": 2,
+      "class_names": [
+        "malignant",
+        "benign"
+      ]
+    }
+  },
+  "resamplings_per_dataset": 100,
+  "test_size": 0.2,
+  "random_state": 42,
+  "summary": {
+    "Iris": {
+      "train_accuracy_mean": 0.9322499999999999,
+      "train_accuracy_std": 0.01205899964768246,
+      "test_accuracy_mean": 0.9223333333333334,
+      "test_accuracy_std": 0.04970282054743341,
+      "train_balanced_accuracy_mean": 0.9322499999999999,
+      "train_balanced_accuracy_std": 0.0120589996476825,
+      "test_balanced_accuracy_mean": 0.9223333333333334,
+      "test_balanced_accuracy_std": 0.04970282054743343
+    },
+    "Digits": {
+      "train_accuracy_mean": 0.90624913013222,
+      "train_accuracy_std": 0.003976235150474293,
+      "test_accuracy_mean": 0.901888888888889,
+      "test_accuracy_std": 0.013907843407333973,
+      "train_balanced_accuracy_mean": 0.906235649037125,
+      "train_balanced_accuracy_std": 0.003960076889479894,
+      "test_balanced_accuracy_mean": 0.9018762977262976,
+      "test_balanced_accuracy_std": 0.013873677886959397
+    },
+    "Wine": {
+      "train_accuracy_mean": 0.9678169014084506,
+      "train_accuracy_std": 0.008085668894658903,
+      "test_accuracy_mean": 0.9561111111111111,
+      "test_accuracy_std": 0.027404904790645824,
+      "train_balanced_accuracy_mean": 0.973050889635436,
+      "train_balanced_accuracy_std": 0.00682634070871892,
+      "test_balanced_accuracy_mean": 0.9618650793650795,
+      "test_balanced_accuracy_std": 0.023788771620059972
+    },
+    "Breast cancer": {
+      "train_accuracy_mean": 0.9375384615384615,
+      "train_accuracy_std": 0.006471511713540014,
+      "test_accuracy_mean": 0.9387719298245614,
+      "test_accuracy_std": 0.022545150767957524,
+      "train_balanced_accuracy_mean": 0.9259298245614035,
+      "train_balanced_accuracy_std": 0.007235163588483735,
+      "test_balanced_accuracy_mean": 0.9270238095238095,
+      "test_balanced_accuracy_std": 0.026827553888263835
+    }
+  },
+  "interpretation_note": "Repeated stratified splits overlap; mean and standard deviation describe split sensitivity, not a confidence interval.",
+  "assumption_note": "Nearest-centroid classification is most suitable when classes have comparable, roughly spherical within-class spread in the scaled feature space."
+}

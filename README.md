@@ -5,7 +5,7 @@ This project turns the supplied Colab notebook into a reproducible, self-contain
 ## What changed from the supplied notebook
 
 - Replaced private Google Drive CSV paths with scikit-learn's bundled Wisconsin Diagnostic Breast Cancer dataset.
-- Kept the original notebook as `source/KiaRocky_Classifiers_original.ipynb` for reference.
+- Kept the earlier source notebook as `source/KiaRocky_Classifiers_original.ipynb` and the newly supplied Minimum Distance notebook as `source/MinMaxDis_original.ipynb` for reference.
 - Removed repeated plotting blocks, obsolete scikit-learn plotting functions, and a copied feature-vector section that depended on unavailable `nat.csv` and `inter.csv` files.
 - Corrected the cost-sensitive example so feature selection and model fitting use training data only. The held-out labels are used only for final evaluation; they are never used to fit a threshold or calibrator.
 - Made the positive class explicit: malignant = 1, benign = 0.
@@ -49,3 +49,18 @@ The executed notebook is `classifiers.ipynb`. It contains the complete workflow 
 ## Data
 
 The bundled scikit-learn dataset has 569 records and 30 numeric measurements. No private data or separate download is required. Any reported score is for one fixed holdout split; it should not be read as a guarantee of performance on new data.
+
+
+## Minimum Distance Classifier experiment
+
+The supplied `MinMaxDis.ipynb` uses a nearest-class-centroid (Minimum Distance Classifier) model on Iris, Digits, Wine, and Breast Cancer. The original notebook is preserved at `source/MinMaxDis_original.ipynb`; the executable, self-contained notebook is `minimum_distance_classifier.ipynb`. The implementation makes the repeated splits deterministic and fits MinMax scaling separately on each training split before calculating class centroids. It evaluates 100 stratified 80/20 splits per dataset.
+
+Run locally:
+
+```bash
+python minimum_distance_classifier.py --resamplings 100
+```
+
+Results are written under `results/minimum_distance/`: `metrics.json`, per-split scores, dataset summaries, the accuracy distribution plot, and a train-fitted PCA decision-region illustration for Iris. Mean test accuracy (standard deviation across repeated splits) was: Iris 0.922 (0.050), Digits 0.902 (0.014), Wine 0.956 (0.027), and Breast Cancer 0.939 (0.023). Because the repeated holdouts overlap, these standard deviations measure split sensitivity and are not confidence intervals. The model is a baseline whose Euclidean centroid assumption may not suit every dataset.
+
+Open the self-contained notebook in [Google Colab](https://colab.research.google.com/github/kiarocky/Classifiers/blob/main/minimum_distance_classifier.ipynb).
